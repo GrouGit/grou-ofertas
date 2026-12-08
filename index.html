@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grou — Curadoria Inteligente de Ofertas</title>
+  <meta name="description" content="Ofertas verificadas no Mercado Livre com filtro técnico: nota mínima 4,6★, lojas oficiais e envio Full." />
+  <style>
+    :root {
+      --bg: #0B0F19;
+      --card: #111827;
+      --card-border: #1F2937;
+      --text: #F9FAFB;
+      --muted: #9CA3AF;
+      --accent: #10B981;
+      --accent-hover: #059669;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 20px 16px 40px;
+    }
+    .container { max-width: 680px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 24px; }
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.03em;
+    }
+    h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .subtitle { font-size: 14px; color: var(--muted); max-width: 520px; margin: 0 auto; }
+
+    .vip-card {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(17, 24, 39, 0.95));
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 22px;
+      text-align: center;
+    }
+    .vip-card h2 { font-size: 17px; margin-bottom: 6px; }
+    .vip-card p { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .btn {
+      display: inline-block;
+      width: 100%;
+      background: var(--accent);
+      color: #032217;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 10px;
+      transition: background 0.15s ease;
+      text-align: center;
+    }
+    .btn:hover { background: var(--accent-hover); color: #fff; }
+    .vip-aviso {
+      font-size: 13px;
+      color: var(--muted);
+      background: rgba(255,255,255,0.04);
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    .search-wrap { margin-bottom: 18px; }
+    .search-input {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+
+    .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 560px) { .grid { grid-template-columns: 1fr 1fr; } }
+
+    .offer-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .offer-img-wrap {
+      background: #ffffff;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .offer-img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .offer-body { padding: 14px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
+    .offer-meta { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; }
+    .offer-title { font-size: 14px; font-weight: 600; color: var(--text); line-height: 1.35; }
+    .offer-price { font-size: 18px; font-weight: 800; color: var(--accent); margin-top: auto; }
+    .empty { text-align: center; color: var(--muted); padding: 32px 12px; font-size: 14px; }
+
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--card-border);
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <span class="badge">FILTRO TÉCNICO GROU</span>
+      <h1>Grou — Curadoria Inteligente de Ofertas</h1>
+      <p class="subtitle">
+        Seleção diária no Mercado Livre com nota mínima 4,6★, vendedores oficiais (Platinum/Gold ≥ 96%) e prioridade para envio Full.
+      </p>
+    </header>
+
+    <section class="vip-card" id="vip-section">
+      <h2>Grou | Comunidade VIP no WhatsApp</h2>
+      <p>Receba alertas filtrados e cupons relâmpago antes que o estoque promocional acabe.</p>
+      <div id="vip-cta"></div>
+    </section>
+
+    <div class="search-wrap">
+      <input id="busca" class="search-input" type="search" placeholder="Buscar produto na vitrine..." autocomplete="off" />
+    </div>
+
+    <section id="vitrine" class="grid" aria-live="polite"></section>
+
+    <footer>
+      Aviso de transparência: a Grou realiza curadoria técnica independente e participa do programa de afiliados do Mercado Livre. Preços e disponibilidade podem mudar no anúncio oficial.
+    </footer>
+  </main>
+
+  <script>
+    let todasOfertas = [];
+
+    function esc(str) {
+      const d = document.createElement("div");
+      d.textContent = str || "";
+      return d.innerHTML;
+    }
+
+    function formatarData(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      return Number.isNaN(d.getTime()) ? "" : d.toLocaleDateString("pt-BR");
+    }
+
+    function renderizar(lista) {
+      const root = document.getElementById("vitrine");
+      if (!lista.length) {
+        root.innerHTML = '<p class="empty">Nenhuma oferta encontrada para essa busca.</p>';
+        return;
+      }
+      root.innerHTML = lista.map((o) => `
+        <article class="offer-card">
+          <div class="offer-img-wrap">
+            <img src="${esc(o.imagem)}" alt="${esc(o.titulo)}" loading="lazy" />
+          </div>
+          <div class="offer-body">
+            <div class="offer-meta">
+              <span>${o.nota ? "★ " + esc(String(o.nota)) : "Validado"}</span>
+              <span>${formatarData(o.data)}</span>
+            </div>
+            <h3 class="offer-title">${esc(o.titulo)}</h3>
+            <div class="offer-price">${esc(o.preco || "Conferir no anúncio")}</div>
+            <a class="btn" href="${esc(o.link_afiliado)}" target="_blank" rel="noopener noreferrer">
+              Ver oferta no Mercado Livre
+            </a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    async function iniciar() {
+      try {
+        const resp = await fetch("ofertas.json", { cache: "no-store" });
+        const dados = await resp.json();
+
+        const vipCta = document.getElementById("vip-cta");
+        if (dados.whatsapp_convite_url) {
+          vipCta.innerHTML = `<a class="btn" href="${esc(dados.whatsapp_convite_url)}" target="_blank" rel="noopener noreferrer">Entrar no Grupo VIP de Ofertas</a>`;
+        } else {
+          vipCta.innerHTML = `<div class="vip-aviso">Link de convite da Comunidade VIP em atualização. Confira os produtos validados abaixo.</div>`;
+        }
+
+        todasOfertas = Array.isArray(dados.ofertas) ? dados.ofertas : [];
+        renderizar(todasOfertas);
+      } catch {
+        document.getElementById("vitrine").innerHTML = '<p class="empty">Não foi possível carregar as ofertas no momento.</p>';
+      }
+    }
+
+    document.getElementById("busca").addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      renderizar(q ? todasOfertas.filter((o) => (o.titulo || "").toLowerCase().includes(q)) : todasOfertas);
+    });
+
+    iniciar();
+  </script>
+</body>
+</html>
