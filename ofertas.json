@@ -1,16 +1,64 @@
 {
-  "atualizado_em": "2026-12-08T00:53:59.783Z",
+  "atualizado_em": "2026-12-10T02:23:18.612Z",
   "whatsapp_convite_url": "https://chat.whatsapp.com/K5vEiwDGjPn9C3jERiMZ79",
+  "tracking_endpoint": null,
+  "attribution_suportado": [
+    "wa",
+    "yt",
+    "ig",
+    "bio"
+  ],
   "ofertas": [
+    {
+      "slug": "alexa-echo-dot-5-casa-inteligente-po-839397",
+      "mlb_id": "MLB78839397",
+      "titulo": "Alexa Echo Dot 5 Casa Inteligente Por Voz Preto",
+      "categoria": null,
+      "preco": "R$ 521,05",
+      "nota": null,
+      "link_afiliado": "https://meli.la/1z1pFNU",
+      "links_canal": {
+        "wa": "https://meli.la/1z1pFNU?src=wa",
+        "yt": "https://meli.la/1z1pFNU?src=yt",
+        "ig": "https://meli.la/1z1pFNU?src=ig",
+        "bio": "https://meli.la/1z1pFNU?src=bio"
+      },
+      "imagem": "img/alexa-echo-dot-5-casa-inteligente-po-839397.jpg",
+      "data": "2026-12-08T01:22:09.561Z"
+    },
+    {
+      "slug": "camera-wifi-ezviz-visao-noturna-infr-574653",
+      "mlb_id": "MLB24574653",
+      "titulo": "Câmera Wifi Ezviz Visão Noturna Infravermelho C2C Full HD 2MP Babá Eletrônica Pet Base Magnética Segurança",
+      "categoria": "casa inteligente wi-fi",
+      "preco": "R$ 220,03",
+      "nota": 4.8,
+      "link_afiliado": "https://meli.la/1oax5vG",
+      "links_canal": {
+        "wa": "https://meli.la/1oax5vG?src=wa",
+        "yt": "https://meli.la/1oax5vG?src=yt",
+        "ig": "https://meli.la/1oax5vG?src=ig",
+        "bio": "https://meli.la/1oax5vG?src=bio"
+      },
+      "imagem": "img/camera-wifi-ezviz-visao-noturna-infr-574653.jpg",
+      "data": "2026-12-08T01:20:01.288Z"
+    },
     {
       "slug": "carregador-ugreen-65w",
       "mlb_id": "MLB2089064417",
       "titulo": "Carregador Turbo Ugreen 65w Gan 3 Portas Cor Preto Br11x19pf",
+      "categoria": null,
       "preco": "R$ 185,81",
       "nota": null,
       "link_afiliado": "https://meli.la/19nnrRQ",
+      "links_canal": {
+        "wa": "https://meli.la/19nnrRQ?src=wa",
+        "yt": "https://meli.la/19nnrRQ?src=yt",
+        "ig": "https://meli.la/19nnrRQ?src=ig",
+        "bio": "https://meli.la/19nnrRQ?src=bio"
+      },
       "imagem": "img/carregador-ugreen-65w.jpg",
-      "data": "2026-12-07T23:49:36.105Z"
+      "data": "2026-12-08T01:15:07.789Z"
     }
   ]
 }

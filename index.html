@@ -7,13 +7,14 @@
   <meta name="description" content="Ofertas verificadas no Mercado Livre com filtro técnico: nota mínima 4,6★, lojas oficiais e envio Full." />
   <style>
     :root {
-      --bg: #0B0F19;
-      --card: #111827;
-      --card-border: #1F2937;
-      --text: #F9FAFB;
-      --muted: #9CA3AF;
+      --bg: #07111E;
+      --card: #0B192C;
+      --card-border: #1E3A5F;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
       --accent: #10B981;
       --accent-hover: #059669;
+      --orange: #F97316;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -28,11 +29,11 @@
     header { text-align: center; margin-bottom: 24px; }
     .badge {
       display: inline-block;
-      background: rgba(16, 185, 129, 0.14);
-      color: var(--accent);
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: rgba(249, 115, 22, 0.16);
+      color: #FDBA74;
+      border: 1px solid rgba(249, 115, 22, 0.45);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 4px 12px;
       border-radius: 999px;
       margin-bottom: 10px;
@@ -151,6 +152,51 @@
 
   <script>
     let todasOfertas = [];
+    let trackingEndpointConfigurado = null;
+    const CANAIS_VALIDOS = new Set(["wa", "yt", "ig", "bio"]);
+    const paramSrc = (new URLSearchParams(window.location.search).get("src") || "").toLowerCase().trim();
+    const canalSrc = CANAIS_VALIDOS.has(paramSrc) ? paramSrc : "bio";
+
+    function detectarDispositivo() {
+      const ua = navigator.userAgent || "";
+      if (/tablet|ipad/i.test(ua)) return "tablet";
+      if (/mobi|android|iphone/i.test(ua)) return "mobile";
+      return "desktop";
+    }
+
+    function obterTrackingEndpoint() {
+      if (window.TRACKING_ENDPOINT) return String(window.TRACKING_ENDPOINT).trim();
+      if (trackingEndpointConfigurado) return trackingEndpointConfigurado;
+      if (location.hostname === "127.0.0.1" || location.hostname === "localhost") {
+        return "http://127.0.0.1:3333/api/telemetria/clique";
+      }
+      return "";
+    }
+
+    function registrarCliqueOferta(slug, src) {
+      const endpoint = obterTrackingEndpoint();
+      if (!endpoint || !slug) return;
+      const corpo = JSON.stringify({
+        slug,
+        canal_src: src || canalSrc,
+        dispositivo: detectarDispositivo(),
+      });
+      try {
+        if (navigator.sendBeacon) {
+          const blob = new Blob([corpo], { type: "application/json" });
+          navigator.sendBeacon(endpoint, blob);
+          return;
+        }
+      } catch { /* fallback fetch */ }
+      try {
+        fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: corpo,
+          keepalive: true,
+        }).catch(() => {});
+      } catch { /* ignora erro de telemetria */ }
+    }
 
     function esc(str) {
       const d = document.createElement("div");
@@ -170,7 +216,9 @@
         root.innerHTML = '<p class="empty">Nenhuma oferta encontrada para essa busca.</p>';
         return;
       }
-      root.innerHTML = lista.map((o) => `
+      root.innerHTML = lista.map((o) => {
+        const hrefFinal = (o.links_canal && o.links_canal[canalSrc]) || o.link_afiliado;
+        return `
         <article class="offer-card">
           <div class="offer-img-wrap">
             <img src="${esc(o.imagem)}" alt="${esc(o.titulo)}" loading="lazy" />
@@ -182,18 +230,26 @@
             </div>
             <h3 class="offer-title">${esc(o.titulo)}</h3>
             <div class="offer-price">${esc(o.preco || "Conferir no anúncio")}</div>
-            <a class="btn" href="${esc(o.link_afiliado)}" target="_blank" rel="noopener noreferrer">
+            <a class="btn offer-cta" data-slug="${esc(o.slug)}" data-src="${esc(canalSrc)}" href="${esc(hrefFinal)}" target="_blank" rel="noopener noreferrer">
               Ver oferta no Mercado Livre
             </a>
           </div>
         </article>
-      `).join("");
+      `;
+      }).join("");
     }
+
+    document.getElementById("vitrine").addEventListener("click", (e) => {
+      const link = e.target.closest("a.offer-cta");
+      if (!link) return;
+      registrarCliqueOferta(link.getAttribute("data-slug"), link.getAttribute("data-src"));
+    });
 
     async function iniciar() {
       try {
         const resp = await fetch("ofertas.json", { cache: "no-store" });
         const dados = await resp.json();
+        trackingEndpointConfigurado = dados.tracking_endpoint || null;
 
         const vipCta = document.getElementById("vip-cta");
         if (dados.whatsapp_convite_url) {
