@@ -74,7 +74,34 @@
       padding: 10px;
     }
 
-    .search-wrap { margin-bottom: 18px; }
+    .search-wrap { margin-bottom: 12px; }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .filter-btn {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: rgba(249, 115, 22, 0.16);
+      color: #FDBA74;
+      border-color: rgba(249, 115, 22, 0.55);
+    }
+    .cat-pill {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6EE7B7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      align-self: flex-start;
+    }
     .search-input {
       width: 100%;
       background: var(--card);
@@ -142,6 +169,13 @@
     <div class="search-wrap">
       <input id="busca" class="search-input" type="search" placeholder="Buscar produto na vitrine..." autocomplete="off" />
     </div>
+    <div id="filtros-cat" class="filter-pills">
+      <button class="filter-btn active" data-cat="todas">Todas</button>
+      <button class="filter-btn" data-cat="tecnologia-setup-home-office">Setup/Tech</button>
+      <button class="filter-btn" data-cat="casa-inteligente-automacao">Casa Inteligente</button>
+      <button class="filter-btn" data-cat="utilidades-alta-eficiencia">Utilitários</button>
+      <button class="filter-btn" data-cat="saude-treino-bem-estar">Saúde &amp; Treino</button>
+    </div>
 
     <section id="vitrine" class="grid" aria-live="polite"></section>
 
@@ -152,7 +186,14 @@
 
   <script>
     let todasOfertas = [];
+    let categoriaAtiva = "todas";
     let trackingEndpointConfigurado = null;
+    const LABELS_CATEGORIA = {
+      "tecnologia-setup-home-office": "Setup/Tech",
+      "casa-inteligente-automacao": "Casa Inteligente",
+      "utilidades-alta-eficiencia": "Utilitários",
+      "saude-treino-bem-estar": "Saúde & Treino",
+    };
     const CANAIS_VALIDOS = new Set(["wa", "yt", "ig", "bio"]);
     const paramSrc = (new URLSearchParams(window.location.search).get("src") || "").toLowerCase().trim();
     const canalSrc = CANAIS_VALIDOS.has(paramSrc) ? paramSrc : "bio";
@@ -218,12 +259,15 @@
       }
       root.innerHTML = lista.map((o) => {
         const hrefFinal = (o.links_canal && o.links_canal[canalSrc]) || o.link_afiliado;
+        const catSlug = o.categoria || "";
+        const catLabel = o.categoria_label || LABELS_CATEGORIA[catSlug] || "Curadoria";
         return `
         <article class="offer-card">
           <div class="offer-img-wrap">
             <img src="${esc(o.imagem)}" alt="${esc(o.titulo)}" loading="lazy" />
           </div>
           <div class="offer-body">
+            <span class="cat-pill">${esc(catLabel)}</span>
             <div class="offer-meta">
               <span>${o.nota ? "★ " + esc(String(o.nota)) : "Validado"}</span>
               <span>${formatarData(o.data)}</span>
@@ -265,10 +309,25 @@
       }
     }
 
-    document.getElementById("busca").addEventListener("input", (e) => {
-      const q = e.target.value.trim().toLowerCase();
-      renderizar(q ? todasOfertas.filter((o) => (o.titulo || "").toLowerCase().includes(q)) : todasOfertas);
+    function aplicarFiltros() {
+      const q = document.getElementById("busca").value.trim().toLowerCase();
+      const filtradas = todasOfertas.filter((o) => {
+        const okBusca = !q || (o.titulo || "").toLowerCase().includes(q);
+        const okCat = categoriaAtiva === "todas" || (o.categoria || "") === categoriaAtiva;
+        return okBusca && okCat;
+      });
+      renderizar(filtradas);
+    }
+
+    document.getElementById("filtros-cat").addEventListener("click", (e) => {
+      const btn = e.target.closest("button.filter-btn");
+      if (!btn) return;
+      categoriaAtiva = btn.getAttribute("data-cat") || "todas";
+      document.querySelectorAll("#filtros-cat .filter-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      aplicarFiltros();
     });
+
+    document.getElementById("busca").addEventListener("input", aplicarFiltros);
 
     iniciar();
   </script>
