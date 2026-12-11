@@ -185,6 +185,13 @@
   </main>
 
   <script>
+    (function () {
+      const qs = new URLSearchParams(window.location.search);
+      if (qs.has("code") && qs.has("state")) {
+        window.location.replace("./tiktok.html" + window.location.search);
+      }
+    })();
+
     let todasOfertas = [];
     let categoriaAtiva = "todas";
     let trackingEndpointConfigurado = null;

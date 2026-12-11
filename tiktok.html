@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grou — TikTok Integration Studio (Login Kit &amp; Content Posting)</title>
+  <meta name="description" content="Integração OAuth 2.0 do TikTok (user.info.basic e video.upload) para envio de rascunhos da curadoria Grou." />
+  <style>
+    :root {
+      --bg: #07111E;
+      --card: #0B192C;
+      --border: #1E3A5F;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --orange: #F97316;
+      --emerald: #10B981;
+      --red: #EF4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding: 28px 16px 48px;
+    }
+    .container { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 13px; }
+    .topbar a { color: var(--emerald); text-decoration: none; font-weight: 700; }
+    .topbar a:hover { text-decoration: underline; }
+    header { text-align: center; margin-bottom: 4px; }
+    .badge {
+      display: inline-block;
+      background: rgba(249, 115, 22, 0.16);
+      color: #FDBA74;
+      border: 1px solid rgba(249, 115, 22, 0.45);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      letter-spacing: 0.04em;
+    }
+    h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+    .subtitle { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .step-title { font-size: 15px; font-weight: 800; color: var(--orange); display: flex; align-items: center; gap: 8px; }
+    .scope-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6EE7B7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-connect { background: var(--orange); color: #1A0B02; }
+    .btn-upload { background: var(--emerald); color: #032217; }
+    .profile-box {
+      display: none;
+      align-items: center;
+      gap: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.10);
+      border: 1px solid rgba(16, 185, 129, 0.40);
+    }
+    .profile-box.visivel { display: flex; }
+    .avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--emerald);
+      background: #07111E;
+      flex-shrink: 0;
+    }
+    label { font-size: 12px; color: var(--muted); font-weight: 600; display: block; margin-bottom: 6px; }
+    select {
+      width: 100%;
+      background: #07111E;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      outline: none;
+    }
+    select:focus { border-color: var(--orange); }
+    .prog-track {
+      display: none;
+      width: 100%;
+      height: 10px;
+      background: #07111E;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--orange), var(--emerald));
+      transition: width 0.25s ease;
+    }
+    .status-box {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+    .status-box.ok { display: block; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.45); color: #A7F3D0; }
+    .status-box.err { display: block; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.45); color: #FECACA; }
+    .status-box.info { display: block; background: rgba(249, 115, 22, 0.12); border: 1px solid rgba(249, 115, 22, 0.45); color: #FFEDD5; }
+    footer {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    footer a { color: var(--emerald); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <nav class="topbar">
+      <a href="./index.html">&larr; Vitrine Grou</a>
+      <div>
+        <a href="./termos.html">Terms</a> &bull; <a href="./privacidade.html">Privacy</a>
+      </div>
+    </nav>
+
+    <header>
+      <span class="badge">GROU &bull; TIKTOK DEVELOPER SANDBOX</span>
+      <h1>TikTok OAuth &amp; Draft Studio</h1>
+      <p class="subtitle">
+        Connect your TikTok Creator account via Login Kit and upload curated vertical videos as Inbox Drafts (<code>FILE_UPLOAD</code>).
+      </p>
+    </header>
+
+    <section class="card">
+      <div class="step-title">
+        <span>1. Connect Account</span>
+        <span class="scope-pill">user.info.basic</span>
+      </div>
+      <p style="font-size:13px;color:var(--muted);">
+        Authorize Grou Hub (<code>http://127.0.0.1:3333</code>) to read your basic profile and upload drafts to your TikTok Inbox.
+      </p>
+      <button id="btn-connect" class="btn btn-connect">Connect with TikTok</button>
+
+      <div id="profile-box" class="profile-box">
+        <img id="user-avatar" class="avatar" alt="TikTok Avatar" />
+        <div>
+          <div style="font-size:11px;color:#6EE7B7;font-weight:800;text-transform:uppercase;">Connected Profile (user.info.basic)</div>
+          <div id="user-name" style="font-size:16px;font-weight:800;">-</div>
+          <div id="user-id" style="font-size:11.5px;color:var(--muted);font-family:Consolas,monospace;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="step-title">
+        <span>2. Upload Draft to TikTok</span>
+        <span class="scope-pill">video.upload</span>
+      </div>
+      <div>
+        <label for="sel-video">Ready Vertical Video from Grou Hub (<code>saidas/videos/*.mp4</code>)</label>
+        <select id="sel-video">
+          <option value="">Carregando vídeos do Hub local...</option>
+        </select>
+      </div>
+
+      <button id="btn-upload" class="btn btn-upload">Upload Draft to TikTok (video.upload)</button>
+
+      <div id="prog-track" class="prog-track">
+        <div id="prog-fill" class="prog-fill"></div>
+      </div>
+      <div id="status-box" class="status-box"></div>
+    </section>
+
+    <footer>
+      Local bridge: <code>http://127.0.0.1:3333</code> &bull; Official domain: <code>https://grougit.github.io/grou-ofertas/</code> &bull; Contact: <a href="mailto:grouprodutos@gmail.com">grouprodutos@gmail.com</a>
+    </footer>
+  </main>
+
+  <script>
+    const HUB_API = "http://127.0.0.1:3333";
+
+    function esc(str) {
+      const d = document.createElement("div");
+      d.textContent = str || "";
+      return d.innerHTML;
+    }
+
+    function mostrarStatus(msg, tipo = "info") {
+      const box = document.getElementById("status-box");
+      box.className = `status-box ${tipo}`;
+      box.innerHTML = msg;
+    }
+
+    function renderPerfil(user) {
+      if (!user || (!user.display_name && !user.open_id)) return;
+      const box = document.getElementById("profile-box");
+      box.classList.add("visivel");
+      document.getElementById("user-name").textContent = user.display_name || "TikTok Creator";
+      document.getElementById("user-id").textContent = user.open_id ? `open_id: ${user.open_id}` : "";
+      const av = document.getElementById("user-avatar");
+      if (user.avatar_url) {
+        av.src = user.avatar_url;
+        av.style.display = "block";
+      } else {
+        av.style.display = "none";
+      }
+    }
+
+    function preencherVideos(lista) {
+      const sel = document.getElementById("sel-video");
+      if (!Array.isArray(lista) || !lista.length) {
+        sel.innerHTML = '<option value="">Nenhum vídeo .mp4 encontrado em saidas/videos/</option>';
+        return;
+      }
+      sel.innerHTML = lista
+        .map((v) => {
+          const mb = v.bytes ? ` (${(v.bytes / (1024 * 1024)).toFixed(2)} MB)` : "";
+          return `<option value="${esc(v.arquivo)}">${esc(v.titulo)} — ${esc(v.arquivo)}${esc(mb)}</option>`;
+        })
+        .join("");
+    }
+
+    async function carregarStatusInicial() {
+      const qs = new URLSearchParams(window.location.search);
+      const code = qs.get("code");
+      const state = qs.get("state");
+
+      if (code && state) {
+        mostrarStatus("Exchanging TikTok OAuth code for token &amp; loading user.info.basic...", "info");
+        try {
+          const rCb = await fetch(`${HUB_API}/api/tiktok/callback`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ code, state }),
+          });
+          const jCb = await rCb.json();
+          history.replaceState({}, document.title, window.location.pathname);
+          if (!rCb.ok || !jCb.ok) {
+            mostrarStatus(`Callback error: ${esc(jCb.erro || "OAuth failed")}`, "err");
+          } else {
+            renderPerfil(jCb.user);
+            mostrarStatus(`TikTok connected successfully as <strong>${esc(jCb.user?.display_name || "Creator")}</strong>!`, "ok");
+          }
+        } catch (err) {
+          mostrarStatus(`Could not reach local Grou Hub (127.0.0.1:3333): ${err.message}`, "err");
+        }
+      }
+
+      try {
+        const r = await fetch(`${HUB_API}/api/tiktok/status`, { cache: "no-store" });
+        const d = await r.json();
+        if (d.user) renderPerfil(d.user);
+        preencherVideos(d.videos || []);
+      } catch {
+        document.getElementById("sel-video").innerHTML = '<option value="">Hub local offline em 127.0.0.1:3333</option>';
+      }
+    }
+
+    document.getElementById("btn-connect").addEventListener("click", async () => {
+      const btn = document.getElementById("btn-connect");
+      btn.disabled = true;
+      mostrarStatus("Generating TikTok OAuth URL...", "info");
+      try {
+        const r = await fetch(`${HUB_API}/api/tiktok/auth-url`, { cache: "no-store" });
+        const j = await r.json();
+        if (!r.ok || !j.auth_url) {
+          mostrarStatus(`Erro: ${j.erro || "Falha ao gerar URL OAuth."}`, "err");
+          btn.disabled = false;
+          return;
+        }
+        window.location.href = j.auth_url;
+      } catch (err) {
+        mostrarStatus(`Hub local indisponível em 127.0.0.1:3333 (${err.message}).`, "err");
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("btn-upload").addEventListener("click", async () => {
+      const video = document.getElementById("sel-video").value;
+      if (!video) {
+        mostrarStatus("Selecione um vídeo .mp4 pronto do Hub antes de enviar.", "err");
+        return;
+      }
+      const btn = document.getElementById("btn-upload");
+      const track = document.getElementById("prog-track");
+      const fill = document.getElementById("prog-fill");
+      btn.disabled = true;
+      track.style.display = "block";
+      fill.style.width = "35%";
+      mostrarStatus(`Uploading <code>${video}</code> to TikTok Inbox Draft (<code>video.upload</code>)...`, "info");
+
+      try {
+        const r = await fetch(`${HUB_API}/api/tiktok/upload-draft`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ video }),
+        });
+        fill.style.width = "85%";
+        const j = await r.json();
+        if (!r.ok || !j.ok) {
+          fill.style.width = "0%";
+          mostrarStatus(`Upload failed: ${esc(j.erro || "Unknown error")}`, "err");
+          return;
+        }
+        fill.style.width = "100%";
+        mostrarStatus(
+          `Draft uploaded to TikTok Inbox! Status: <strong>${esc(j.status || "UPLOADED_TO_INBOX")}</strong><br/><code>publish_id: ${esc(j.publish_id)}</code>`,
+          "ok"
+        );
+      } catch (err) {
+        fill.style.width = "0%";
+        mostrarStatus(`Erro de comunicação com o Hub: ${err.message}`, "err");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    carregarStatusInicial();
+  </script>
+</body>
+</html>
