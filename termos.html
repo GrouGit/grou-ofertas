@@ -5,145 +5,102 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Termos de Uso — Grou Curadoria</title>
   <meta name="description" content="Termos de Uso da Grou: plataforma independente de curadoria técnica e afiliação no Mercado Livre." />
-  <style>
-    :root {
-      --bg: #07111E;
-      --card: #0B192C;
-      --card-border: #1E3A5F;
-      --text: #F8FAFC;
-      --muted: #94A3B8;
-      --accent: #10B981;
-      --accent-hover: #059669;
-      --orange: #F97316;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      min-height: 100vh;
-      padding: 28px 16px 48px;
-    }
-    .container { max-width: 720px; margin: 0 auto; }
-    .topbar { margin-bottom: 20px; }
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--accent);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .back-link:hover { text-decoration: underline; }
-    header { margin-bottom: 22px; }
-    .badge {
-      display: inline-block;
-      background: rgba(249, 115, 22, 0.16);
-      color: #FDBA74;
-      border: 1px solid rgba(249, 115, 22, 0.45);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-      letter-spacing: 0.03em;
-    }
-    h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
-    .subtitle { font-size: 13.5px; color: var(--muted); }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-    section h2 {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--orange);
-      margin-bottom: 6px;
-    }
-    section p { font-size: 14px; color: var(--text); }
-    section p + p { margin-top: 8px; }
-    .destaque {
-      background: rgba(16, 185, 129, 0.10);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 13.5px;
-      color: #D1FAE5;
-    }
-    footer {
-      margin-top: 28px;
-      padding-top: 16px;
-      border-top: 1px solid var(--card-border);
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    footer a { color: var(--accent); text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
-  </style>
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="./css/utilidades/tokens.css" as="style" />
+  <link rel="stylesheet" href="./css/utilidades/tokens.css" />
+  <link rel="stylesheet" href="./css/utilidades/tipografia.css" />
+  <link rel="stylesheet" href="./css/style.css" />
 </head>
 <body>
-  <main class="container">
-    <div class="topbar">
-      <a class="back-link" href="./index.html">&larr; Voltar para a Vitrine Grou</a>
+  <header class="header-bg">
+    <div class="container header">
+      <a class="brand-link" href="./index.html">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#162238" stroke="#F97316" stroke-width="1.5"/>
+          <path d="M18 8.5C12.753 8.5 8.5 12.753 8.5 18C8.5 23.247 12.753 27.5 18 27.5C22.418 27.5 26.135 24.482 27.196 20.4H18V16.8H30.8C30.933 17.19 31 17.59 31 18C31 25.18 25.18 31 18 31C10.82 31 5 25.18 5 18C5 10.82 10.82 5 18 5C21.37 5 24.44 6.283 26.748 8.39L23.95 11.188C22.36 9.524 20.295 8.5 18 8.5Z" fill="#F8FAFC"/>
+          <circle cx="26.5" cy="11.5" r="3" fill="#F97316"/>
+        </svg>
+        <span class="brand-title">Grou <span class="cor-4">| Termos de Uso</span></span>
+      </a>
+      <nav aria-label="primária">
+        <ul class="header-menu">
+          <li><a href="./index.html">Vitrine</a></li>
+          <li><a href="./termos.html">Termos</a></li>
+          <li><a href="./privacidade.html">Privacidade</a></li>
+        </ul>
+      </nav>
     </div>
+  </header>
 
-    <header>
-      <span class="badge">TRANSPARÊNCIA GROU</span>
-      <h1>Termos de Uso</h1>
-      <p class="subtitle">Última atualização: 10/12/2026</p>
-    </header>
+  <main class="container legal-main">
+    <article class="legal-card" data-anime="100">
+      <header>
+        <span class="badge-cat-top">TRANSPARÊNCIA GROU</span>
+        <h1 class="font-1-xl cor-0" style="margin-top:10px;">Termos de Uso</h1>
+        <p class="font-2-xs cor-4">Última atualização: 10/12/2026</p>
+      </header>
 
-    <article class="card">
-      <div class="destaque">
+      <div class="legal-highlight font-2-m">
         A <strong>Grou</strong> atua exclusivamente como plataforma independente de curadoria técnica de ofertas e programa de afiliados do Mercado Livre. Não realizamos vendas diretas, cobranças, emissão de notas fiscais ou entregas.
       </div>
 
-      <section>
-        <h2>1. Natureza do Serviço e Afiliação</h2>
-        <p>
+      <section aria-label="Natureza do serviço">
+        <h2 class="font-1-m-b">1. Natureza do Serviço e Afiliação</h2>
+        <p class="font-2-m cor-2">
           A Grou seleciona, analisa e divulga anúncios públicos do Mercado Livre com base em critérios técnicos de qualidade, histórico de avaliações, reputação do vendedor e envio Full. Ao clicar em qualquer link de oferta nesta vitrine ou nos canais oficiais da Grou, você é redirecionado diretamente para o ambiente oficial do Mercado Livre.
         </p>
-        <p>
+        <p class="font-2-m cor-2">
           A Grou participa do Programa de Afiliados do Mercado Livre e pode receber comissão pelas compras concluídas por meio dos links divulgados, sem nenhum custo adicional para o consumidor.
         </p>
       </section>
 
-      <section>
-        <h2>2. Variação de Preços, Cupons e Estoque</h2>
-        <p>
+      <section aria-label="Preços e estoque">
+        <h2 class="font-1-m-b">2. Variação de Preços, Cupons e Estoque</h2>
+        <p class="font-2-m cor-2">
           Os valores, descontos, condições de parcelamento, cupons promocionais e disponibilidade em estoque são definidos exclusivamente pelos lojistas e pelo próprio Mercado Livre, podendo sofrer alterações ou encerramento a qualquer momento sem aviso prévio.
         </p>
-        <p>
+        <p class="font-2-m cor-2">
           Antes de finalizar a compra, confira sempre o preço final, o prazo de entrega, a loja anunciante e as condições diretamente no carrinho e na página oficial do anúncio no Mercado Livre.
         </p>
       </section>
 
-      <section>
-        <h2>3. Responsabilidade por Pedidos, Garantia e Entregas</h2>
-        <p>
+      <section aria-label="Responsabilidade pelos pedidos">
+        <h2 class="font-1-m-b">3. Responsabilidade por Pedidos, Garantia e Entregas</h2>
+        <p class="font-2-m cor-2">
           Toda a relação comercial de compra e venda — incluindo pagamento, processamento, transporte, garantia legal, trocas, devoluções e suporte pós-venda — ocorre integralmente dentro da plataforma do Mercado Livre e com os respectivos vendedores oficiais.
         </p>
       </section>
 
-      <section>
-        <h2>4. Contato Oficial</h2>
-        <p>
-          Dúvidas sobre a curadoria ou solicitações relacionadas a estes Termos de Uso podem ser enviadas para <a href="mailto:grouprodutos@gmail.com" style="color:var(--accent);">grouprodutos@gmail.com</a>.
+      <section aria-label="Contato oficial">
+        <h2 class="font-1-m-b">4. Contato Oficial</h2>
+        <p class="font-2-m cor-2">
+          Dúvidas sobre a curadoria ou solicitações relacionadas a estes Termos de Uso podem ser enviadas para <a href="mailto:grouprodutos@gmail.com" class="cor-sucesso">grouprodutos@gmail.com</a>.
         </p>
       </section>
     </article>
-
-    <footer>
-      <a href="./index.html">Vitrine Grou</a> &bull; <a href="./privacidade.html">Política de Privacidade</a>
-    </footer>
   </main>
+
+  <footer class="footer-bg">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <span class="font-1-m-b cor-0">Grou | Curadoria Técnica</span>
+          <p class="font-2-xs cor-4" style="margin-top:8px;">Curadoria independente de ofertas no Mercado Livre.</p>
+        </div>
+        <nav aria-label="institucional" class="footer-nav">
+          <a href="./index.html">Vitrine de Ofertas</a>
+          <a href="./privacidade.html">Política de Privacidade</a>
+        </nav>
+        <div class="footer-nav">
+          <a href="mailto:grouprodutos@gmail.com">grouprodutos@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/vitrine.js" defer></script>
 </body>
 </html>
