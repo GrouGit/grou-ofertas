@@ -125,7 +125,7 @@
     (function () {
       var qs = new URLSearchParams(window.location.search);
       var src = (qs.get("src") || "bio").toLowerCase();
-      if (!["wa", "yt", "ig", "bio"].includes(src)) src = "bio";
+      if (!["wa", "yt", "ig", "tt", "bio"].includes(src)) src = "bio";
       var cta = document.getElementById("cta-produto-ml");
       if (cta) {
         try {

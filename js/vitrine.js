@@ -39,7 +39,7 @@
     return;
   }
 
-  const CANAIS_VALIDOS = new Set(["wa", "yt", "ig", "bio"]);
+  const CANAIS_VALIDOS = new Set(["wa", "yt", "ig", "tt", "bio"]);
   const ALIAS_CATEGORIAS = {
     setup: "tecnologia-setup-home-office",
     tech: "tecnologia-setup-home-office",
@@ -165,8 +165,11 @@
 
     const precoAtualNum = extrairNumeroPreco(o);
     const precoAntNum = extrairNumeroPreco({ preco: o.preco_anterior, preco_num: o.prev_num });
-    const temDesconto = Boolean(o.preco_anterior && precoAntNum && precoAtualNum && precoAntNum > precoAtualNum);
-    const descPct = o.desconto_pct || (temDesconto ? Math.round(((precoAntNum - precoAtualNum) / precoAntNum) * 100) : 0);
+    const descCalc = precoAntNum && precoAtualNum && precoAntNum > precoAtualNum
+      ? Math.round(((precoAntNum - precoAtualNum) / precoAntNum) * 100)
+      : 0;
+    const descPct = descCalc >= 5 ? (Number(o.desconto_pct) >= 5 ? Number(o.desconto_pct) : descCalc) : 0;
+    const temDesconto = Boolean(o.preco_anterior && precoAntNum && precoAtualNum && precoAntNum > precoAtualNum && descPct >= 5);
     const economiaTxt = temDesconto
       ? (precoAntNum - precoAtualNum).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
       : "";

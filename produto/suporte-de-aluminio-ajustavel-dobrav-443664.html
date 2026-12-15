@@ -69,7 +69,7 @@
         </div>
 
         <div class="price-block" style="margin:14px 0 18px;">
-          <div class="price-anchor tabular-nums"><del class="font-2-xs cor-4">R$ 32,90</del><span class="discount-tag">-27% OFF</span></div>
+          
           <div class="price-main tabular-nums"><span class="font-1-xxl">R$ 32,90</span></div>
         </div>
 
@@ -125,7 +125,7 @@
     (function () {
       var qs = new URLSearchParams(window.location.search);
       var src = (qs.get("src") || "bio").toLowerCase();
-      if (!["wa", "yt", "ig", "bio"].includes(src)) src = "bio";
+      if (!["wa", "yt", "ig", "tt", "bio"].includes(src)) src = "bio";
       var cta = document.getElementById("cta-produto-ml");
       if (cta) {
         try {
