@@ -208,6 +208,7 @@
             <div class="price-main tabular-nums">
               ${ehNumero ? '<span class="price-currency">R$</span>' : ""}
               <span class="font-1-xl">${esc(valStr)}</span>
+              ${!temDesconto ? '<span class="badge-verificada">Oferta verificada</span>' : ""}
             </div>
             ${temDesconto ? `<div class="font-2-xs cor-4">Economia de R$ ${esc(economiaTxt)}</div>` : ""}
           </div>
