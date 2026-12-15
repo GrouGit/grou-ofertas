@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-15T02:49:08.243Z",
+  "atualizado_em": "2026-12-15T03:19:53.409Z",
   "whatsapp_convite_url": "https://chat.whatsapp.com/K5vEiwDGjPn9C3jERiMZ79",
   "tracking_endpoint": "https://grou-traking.grouprodutos.workers.dev/clique",
   "marketplaces_suportados": [
@@ -539,10 +539,10 @@
       "slug": "carregador-ugreen-65w",
       "marketplace": "mercadolivre",
       "marketplace_label": "Mercado Livre",
-      "modelo_3d": "modelos/carregador-ugreen-65w.glb",
-      "modelo_3d_aprovado": true,
+      "modelo_3d": null,
+      "modelo_3d_aprovado": false,
       "angulos": [],
-      "interativo_3d": true,
+      "interativo_3d": false,
       "mlb_id": "MLB2089064417",
       "titulo": "Carregador Turbo Ugreen 65w Gan 3 Portas Cor Preto Br11x19pf",
       "categoria": "tecnologia-setup-home-office",

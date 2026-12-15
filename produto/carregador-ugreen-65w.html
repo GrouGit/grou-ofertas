@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="../css/utilidades/tokens.css" />
   <link rel="stylesheet" href="../css/utilidades/tipografia.css" />
   <link rel="stylesheet" href="../css/style.css" />
-  <script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js"}}</script>
+  
 </head>
 <body>
   <header class="header-bg">
@@ -52,7 +52,7 @@
 
     <article class="produto-detalhe-grid">
       <div class="produto-palco-box">
-        <div id="palco-3d-produto" class="modal-3d-palco" style="max-height:440px;"></div><p class="modal-3d-dica">Arraste para girar o modelo 3D interativo</p>
+        <div class="stage-wrap" style="max-height:420px;aspect-ratio:4/3;"><img src="../img/carregador-ugreen-65w.jpg" alt="Carregador Turbo Ugreen 65w Gan 3 Portas Cor Preto Br11x19pf" width="640" height="480" /></div>
       </div>
 
       <div class="produto-info-box">
@@ -142,10 +142,6 @@
       }
     })();
   </script>
-  <script type="module">
-    import { montarModelViewerAr } from "../js/viewer3d.js";
-    const palco = document.getElementById("palco-3d-produto");
-    if (palco) montarModelViewerAr(palco, "../modelos/carregador-ugreen-65w.glb", { titulo: "Carregador Turbo Ugreen 65w Gan 3 Portas Cor Preto Br11x19pf" });
-  </script>
+  
 </body>
 </html>
