@@ -75,3 +75,56 @@ export function montarModeloGlb(container, url, { onPronto, onErro } = {}) {
     },
   };
 }
+
+let modelViewerPromise = null;
+function carregarModelViewer() {
+  if (customElements.get("model-viewer")) return Promise.resolve();
+  if (!modelViewerPromise) {
+    modelViewerPromise = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.type = "module";
+      s.src = "https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js";
+      s.onload = () => resolve();
+      s.onerror = (e) => reject(e);
+      document.head.appendChild(s);
+    });
+  }
+  return modelViewerPromise;
+}
+
+export async function montarModelViewerAr(container, url, { titulo = "Produto Grou 3D", onPronto, onErro } = {}) {
+  try {
+    await carregarModelViewer();
+    container.innerHTML = "";
+    const mv = document.createElement("model-viewer");
+    mv.setAttribute("src", url);
+    mv.setAttribute("alt", titulo);
+    mv.setAttribute("ar", "");
+    mv.setAttribute("ar-modes", "webxr scene-viewer quick-look");
+    mv.setAttribute("ar-scale", "fixed");
+    mv.setAttribute("camera-controls", "");
+    mv.setAttribute("auto-rotate", "");
+    mv.setAttribute("shadow-intensity", "1");
+    mv.style.width = "100%";
+    mv.style.height = "100%";
+    mv.style.minHeight = "340px";
+    mv.style.background = "transparent";
+
+    const btnAr = document.createElement("button");
+    btnAr.setAttribute("slot", "ar-button");
+    btnAr.type = "button";
+    btnAr.className = "btn-ar-grou";
+    btnAr.textContent = "Ver no seu ambiente (AR)";
+    mv.appendChild(btnAr);
+
+    mv.addEventListener("load", () => { if (onPronto) onPronto(); });
+    mv.addEventListener("error", (e) => { if (onErro) onErro(e); });
+    container.appendChild(mv);
+    return {
+      destruir() { mv.remove(); },
+    };
+  } catch (err) {
+    if (onErro) onErro(err);
+    return montarModeloGlb(container, url, { onPronto, onErro });
+  }
+}

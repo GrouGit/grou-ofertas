@@ -211,6 +211,7 @@
           <a class="botao seta offer-cta" data-slug="${esc(o.slug)}" data-src="${esc(canalSrc)}" href="${esc(hrefFinal)}" target="_blank" rel="noopener noreferrer">
             <span>Ver oferta no ${esc(mpLabel)} &#8599;</span>
           </a>
+          <a class="link-analise-tecnica" href="./produto/${esc(o.slug)}.html?src=${esc(canalSrc)}">Ver análise técnica</a>
         </div>
       </article>
     `;
@@ -353,15 +354,16 @@
     modal3d.querySelector(".modal-3d-fechar").focus();
     const palco = modal3d.querySelector("#palco-3d");
 
-    if (o.modelo_3d) {
+    if (o.modelo_3d && o.modelo_3d_aprovado) {
       try {
         const mod = await import("./viewer3d.js");
         palco.innerHTML = "";
-        viewerAtivo = mod.montarModeloGlb(palco, o.modelo_3d, {
+        viewerAtivo = await mod.montarModelViewerAr(palco, o.modelo_3d, {
+          titulo: o.titulo,
           onErro: () => { palco.innerHTML = '<span class="modal-3d-loading">Não foi possível carregar o modelo 3D.</span>'; },
         });
-        modal3d.querySelector("#zoom-mais").addEventListener("click", () => viewerAtivo.zoom(0.85));
-        modal3d.querySelector("#zoom-menos").addEventListener("click", () => viewerAtivo.zoom(1.18));
+        modal3d.querySelector("#zoom-mais").addEventListener("click", () => viewerAtivo?.zoom?.(0.85));
+        modal3d.querySelector("#zoom-menos").addEventListener("click", () => viewerAtivo?.zoom?.(1.18));
         return;
       } catch {
         palco.innerHTML = "";
