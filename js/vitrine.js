@@ -65,8 +65,43 @@
 
   let todasOfertas = [];
   let categoriaAtiva = catInicial;
-  let ordenacaoAtiva = "recentes";
+  const ORDENS_VALIDAS = new Set(["recentes", "menor-preco", "melhor-nota"]);
+  const paramOrdem = qs.get("ordem") || "";
+  let ordenacaoAtiva = ORDENS_VALIDAS.has(paramOrdem) ? paramOrdem : "recentes";
+  const buscaInicial = qs.get("q") || "";
   let trackingEndpointConfigurado = null;
+
+  // Filtro, busca e ordem ficam no endereço: voltar, recarregar e compartilhar mostram a mesma lista
+  const CHAVE_POSICAO = "grou_vitrine_posicao";
+  const nomeCurto = (cat) => Object.keys(ALIAS_CATEGORIAS).find((k) => ALIAS_CATEGORIAS[k] === cat) || cat;
+
+  function gravarEstadoNoEndereco() {
+    const url = new URL(location.href);
+    const busca = (document.getElementById("busca")?.value || "").trim();
+    const campos = {
+      categoria: categoriaAtiva === "todas" ? "" : nomeCurto(categoriaAtiva),
+      q: busca,
+      ordem: ordenacaoAtiva === "recentes" ? "" : ordenacaoAtiva,
+    };
+    for (const [chave, valor] of Object.entries(campos)) {
+      if (valor) url.searchParams.set(chave, valor);
+      else url.searchParams.delete(chave);
+    }
+    history.replaceState(history.state, "", url.href);
+  }
+
+  window.addEventListener("pagehide", () => {
+    try { sessionStorage.setItem(CHAVE_POSICAO, JSON.stringify({ url: location.href, y: window.scrollY })); } catch {}
+  });
+
+  // Os cards chegam depois do carregamento, então o navegador não consegue repor a rolagem sozinho
+  function reporPosicao() {
+    if (performance.getEntriesByType("navigation")[0]?.type !== "back_forward") return;
+    try {
+      const salvo = JSON.parse(sessionStorage.getItem(CHAVE_POSICAO) || "null");
+      if (salvo?.url === location.href) window.scrollTo({ top: salvo.y, behavior: "instant" });
+    } catch {}
+  }
 
   function esc(str) {
     const d = document.createElement("div");
@@ -270,31 +305,41 @@
     });
   }
 
+  const mudouFiltro = () => {
+    gravarEstadoNoEndereco();
+    aplicarFiltros();
+  };
+
+  // Os controles seguem o endereço, e não o que o navegador lembrou do formulário
   document.querySelectorAll('input[name="categoria"]').forEach((radio) => {
-    if (radio.value === categoriaAtiva) radio.checked = true;
+    radio.checked = radio.value === categoriaAtiva;
     radio.addEventListener("change", () => {
       categoriaAtiva = radio.value || "todas";
-      aplicarFiltros();
+      mudouFiltro();
     });
   });
 
   const buscaInput = document.getElementById("busca");
-  if (buscaInput) buscaInput.addEventListener("input", aplicarFiltros);
+  if (buscaInput) {
+    buscaInput.value = buscaInicial;
+    buscaInput.addEventListener("input", mudouFiltro);
+  }
 
   const btnLimpar = document.getElementById("btn-limpar-busca");
   if (btnLimpar && buscaInput) {
     btnLimpar.addEventListener("click", () => {
       buscaInput.value = "";
       buscaInput.focus();
-      aplicarFiltros();
+      mudouFiltro();
     });
   }
 
   const ordemSel = document.getElementById("ordem");
   if (ordemSel) {
+    ordemSel.value = ordenacaoAtiva;
     ordemSel.addEventListener("change", (e) => {
       ordenacaoAtiva = e.target.value || "recentes";
-      aplicarFiltros();
+      mudouFiltro();
     });
   }
 
@@ -429,6 +474,7 @@
       todasOfertas = Array.isArray(dados.ofertas) ? dados.ofertas : [];
       atualizarContadores(todasOfertas);
       aplicarFiltros();
+      reporPosicao();
     } catch {
       topRoot.innerHTML = '<div class="empty-state">Não foi possível carregar as ofertas no momento.</div>';
     }
