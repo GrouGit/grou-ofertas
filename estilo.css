@@ -1,0 +1,28 @@
+/* Layout da vitrine. Cores, textos e componentes vêm de grou.css. */
+.faixa { width: min(100% - 2rem, 72rem); margin-inline: auto; }
+
+.topo .faixa { padding-bottom: var(--e6); }
+.barra { display: flex; align-items: center; gap: var(--e2); padding-block: var(--e4); color: var(--coral); font: 800 var(--t-grande)/1 var(--fonte-titulo); }
+.barra img { height: 2.5rem; }
+.topo .grito { margin-top: var(--e4); font-size: var(--t-abertura); }
+.topo .grito span { display: block; }
+.criterio { max-width: 34ch; margin-block: var(--e4); font-size: var(--t-medio); text-wrap: balance; }
+
+main h2 { margin-block: var(--e5) var(--e4); }
+.ofertas { display: grid; gap: var(--e4); padding: 0; list-style: none; }
+.vazio { max-width: 45ch; font-size: var(--t-medio); }
+
+.convite { display: grid; justify-items: start; gap: var(--e4); margin-top: var(--e6); padding: var(--e6) var(--e5); border-radius: var(--raio-bloco); }
+.convite p { max-width: 45ch; font-size: var(--t-medio); }
+
+.rodape { display: grid; gap: var(--e3); padding-block: var(--e6); color: var(--cinza); }
+.rodape p { max-width: 70ch; }
+.rodape a { display: inline-block; margin-right: var(--e5); padding-block: var(--e2); color: var(--vinho); font-weight: 600; }
+
+@media (min-width: 52rem) {
+  .topo .faixa { padding-bottom: var(--e7); }
+  .topo .grito { margin-top: var(--e6); }
+  main h2 { margin-top: var(--e7); }
+  .ofertas { grid-template-columns: 1fr 1fr; gap: var(--e5); }
+  .convite { margin-top: var(--e7); padding: var(--e7); }
+}

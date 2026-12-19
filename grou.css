@@ -1,0 +1,155 @@
+/* Design System da Grou. Base única da vitrine e do Núcleo.
+   Referência visual: http://localhost:4600/design (com o Núcleo aberto).
+   A estrutura segue a lógica visual da Wise; cores, fontes e marca são da Grou. */
+
+:root {
+  /* Marca */
+  --vinho: #3d0a1c;
+  --coral: #ff9c8a;
+  --coral-claro: #ffb5a7;
+
+  /* Superfícies */
+  --branco: #ffffff;
+  --bruma: #f5eef0;
+
+  /* Texto e linhas */
+  --tinta: #1f0c13;
+  --cinza: #5f4e55;
+  --contorno: #8d7680;
+  --linha: #e0d3d7;
+
+  /* Significado */
+  --pouso: #0a6b43;
+  --erro: #b3261e;
+
+  /* Texto */
+  --fonte-titulo: 'Gabarito', system-ui, sans-serif;
+  --fonte: 'Figtree', system-ui, sans-serif;
+  --t-pequeno: .875rem;
+  --t-base: 1rem;
+  --t-medio: 1.125rem;
+  --t-grande: 1.75rem;
+  --t-preco: 2rem;
+  --t-bloco: clamp(2rem, 1.2rem + 3.6vw, 3.75rem);
+  --t-abertura: clamp(2.75rem, 1rem + 8vw, 7rem);
+
+  /* Espaço: 4, 8, 12, 16, 24, 40 e 72px */
+  --e1: .25rem;
+  --e2: .5rem;
+  --e3: .75rem;
+  --e4: 1rem;
+  --e5: 1.5rem;
+  --e6: 2.5rem;
+  --e7: 4.5rem;
+
+  /* Forma */
+  --raio-bloco: 28px;
+  --raio: 14px;
+  --raio-pilula: 999px;
+  --toque: 3rem;
+  --foco: var(--vinho);
+}
+
+/* Base */
+*, ::before, ::after { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { background: var(--branco); color: var(--tinta); font: 400 var(--t-base)/1.5 var(--fonte); }
+h1, h2, h3 { font-family: var(--fonte-titulo); font-weight: 700; line-height: 1.2; text-wrap: balance; }
+h2 { font-size: var(--t-grande); letter-spacing: -.02em; }
+h3 { font-size: var(--t-medio); }
+a { color: inherit; }
+button, input { color: inherit; font: inherit; }
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.apoio { color: var(--cinza); }
+
+/* Grito: a frase principal da página ou de um bloco. Curta, em caixa alta. */
+.grito {
+  font-family: var(--fonte-titulo);
+  font-size: var(--t-bloco);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -.015em;
+  text-transform: uppercase;
+}
+
+/* Blocos de cor */
+.escuro { --foco: var(--coral); background: var(--vinho); color: var(--branco); }
+.escuro .grito { color: var(--coral); }
+.luz { background: var(--coral); color: var(--vinho); }
+.luz .botao.principal { background: var(--vinho); color: var(--coral); }
+.luz .botao.principal:hover { background: var(--tinta); }
+
+/* Botão. Um só principal por bloco de decisão. */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--toque);
+  padding: var(--e2) var(--e5);
+  border: 0;
+  border-radius: var(--raio-pilula);
+  background: var(--branco);
+  box-shadow: inset 0 0 0 1px var(--contorno);
+  color: var(--vinho);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.botao:hover { background: var(--bruma); }
+.botao.principal { background: var(--coral); box-shadow: none; }
+.botao.principal:hover { background: var(--coral-claro); }
+.botao.discreto { background: none; box-shadow: none; text-decoration: underline; text-underline-offset: .2em; }
+.botao.discreto:hover { text-decoration-thickness: 2px; }
+.escuro .botao.discreto { color: var(--coral); }
+.botao:disabled { opacity: .55; cursor: default; }
+
+/* Campo de formulário */
+.campo { display: grid; align-content: start; gap: var(--e1); font-weight: 600; }
+.campo small { color: var(--cinza); font-size: var(--t-pequeno); font-weight: 400; }
+.campo input {
+  width: 100%;
+  min-height: var(--toque);
+  padding: var(--e2) var(--e4);
+  border: 1px solid var(--contorno);
+  border-radius: var(--raio);
+  background: var(--branco);
+}
+.campo input::placeholder { color: var(--cinza); font-weight: 400; opacity: 1; }
+.marcar { display: flex; align-items: center; gap: var(--e3); min-height: var(--toque); font-weight: 600; }
+.marcar input { width: 1.4rem; height: 1.4rem; accent-color: var(--pouso); }
+
+/* Aviso */
+.aviso { padding: var(--e4); border-radius: var(--raio); background: var(--branco); }
+.falha { color: var(--erro); font-weight: 600; }
+
+/* Foto do produto: sempre inteira, sobre branco */
+.foto { display: block; border-radius: var(--raio); background: var(--branco); }
+.foto img, img.foto { width: 100%; height: auto; aspect-ratio: 1; padding: var(--e2); object-fit: contain; }
+.foto img { display: block; border-radius: inherit; }
+
+/* Provas e preço */
+.provas { display: flex; flex-wrap: wrap; gap: 0 var(--e4); color: var(--cinza); }
+.full { color: var(--pouso); font-weight: 700; }
+.preco { color: var(--cinza); }
+.preco strong { display: block; color: var(--vinho); font: 800 var(--t-preco)/1.15 var(--fonte-titulo); letter-spacing: -.02em; }
+.data { color: var(--cinza); font-size: var(--t-pequeno); }
+
+/* Oferta: bloco único, com a decisão em linha reta até o botão */
+.oferta {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  align-content: start;
+  gap: var(--e4);
+  padding: var(--e4);
+  border-radius: var(--raio-bloco);
+  background: var(--bruma);
+}
+.oferta .foto { align-self: start; }
+.oferta .provas { margin-block: var(--e1) var(--e2); }
+.oferta .acao { display: grid; grid-column: 1 / -1; gap: var(--e2); align-self: end; text-align: center; }
+@media (min-width: 52rem) {
+  .oferta { grid-template-columns: 12rem 1fr; gap: var(--e5); padding: var(--e5); }
+}
