@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-16T22:04:16.100Z",
+  "atualizado_em": "2026-12-19T14:39:08.989Z",
   "whatsapp_convite_url": "https://chat.whatsapp.com/K5vEiwDGjPn9C3jERiMZ79",
   "tracking_endpoint": "https://grou-traking.grouprodutos.workers.dev/clique",
   "marketplaces_suportados": [
@@ -569,7 +569,7 @@
       "desconto_pct": null,
       "nota": null,
       "num_avaliacoes": null,
-      "full": true,
+      "full": false,
       "reputacao": null,
       "selo_reputacao": null,
       "link_afiliado": "https://meli.la/19nnrRQ",

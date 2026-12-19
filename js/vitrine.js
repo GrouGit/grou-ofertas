@@ -155,13 +155,13 @@
   function cardHtml(o) {
     const hrefFinal = (o.links_canal && o.links_canal[canalSrc]) || o.link_afiliado;
     const catLabel = LABELS_CATEGORIA[o.categoria] || o.categoria_label || "Curadoria";
-    const badgeRight = o.full === false ? "✓ Loja Oficial" : "⚡ FULL";
-    const notaTxt = o.nota ? "★ " + Number(o.nota).toFixed(1).replace(".", ",") : "✓ Validado";
+    const badgeRight = o.full === true ? "⚡ FULL" : "";
+    const notaTxt = o.nota ? "★ " + Number(o.nota).toFixed(1).replace(".", ",") : "";
     const repTexto = o.selo_reputacao
       ? o.selo_reputacao
       : o.reputacao
-        ? `Reputação ${o.reputacao}%+`
-        : "Curadoria Técnica Grou";
+        ? `Reputação ${o.reputacao}%`
+        : "";
 
     const precoAtualNum = extrairNumeroPreco(o);
     const precoAntNum = extrairNumeroPreco({ preco: o.preco_anterior, preco_num: o.prev_num });
@@ -182,7 +182,7 @@
       <article class="offer-card" data-anime="150">
         <div class="card-badges-top">
           <span class="badge-cat-top">${esc(catLabel)}</span>
-          <span class="badge-status-top">${esc(badgeRight)}</span>
+          ${badgeRight ? `<span class="badge-status-top">${esc(badgeRight)}</span>` : ""}
         </div>
         <div class="stage-wrap">
           <img src="${esc(o.imagem)}" alt="${esc(o.titulo)}" width="400" height="300" loading="lazy" />
@@ -194,8 +194,8 @@
           </h3>
           <dl class="oferta-specs font-2-xs cor-4 tabular-nums">
             <div class="oferta-specs-group">
-              <dt class="rating-pill">${esc(notaTxt)}</dt>
-              <dd class="rep-pill font-1-xs">${esc(repTexto)}</dd>
+              ${notaTxt ? `<dt class="rating-pill">${esc(notaTxt)}</dt>` : ""}
+              ${repTexto ? `<dd class="rep-pill font-1-xs">${esc(repTexto)}</dd>` : ""}
             </div>
           </dl>
           <div class="price-block">
@@ -208,7 +208,6 @@
             <div class="price-main tabular-nums">
               ${ehNumero ? '<span class="price-currency">R$</span>' : ""}
               <span class="font-1-xl">${esc(valStr)}</span>
-              ${!temDesconto ? '<span class="badge-verificada">Oferta verificada</span>' : ""}
             </div>
             ${temDesconto ? `<div class="font-2-xs cor-4">Economia de R$ ${esc(economiaTxt)}</div>` : ""}
           </div>
