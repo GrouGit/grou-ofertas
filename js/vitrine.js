@@ -32,6 +32,16 @@
     });
   });
 
+  // Foto que não carrega vira um aviso no lugar do ícone quebrado (o erro de <img> só chega na captura)
+  document.addEventListener("error", (ev) => {
+    const img = ev.target;
+    const moldura = img?.tagName === "IMG" ? img.closest(".stage-wrap") : null;
+    if (!moldura) return;
+    moldura.classList.add("sem-foto");
+    moldura.setAttribute("role", "img");
+    moldura.setAttribute("aria-label", "Foto indisponível: " + img.alt);
+  }, true);
+
   // Se não for a página da vitrine de ofertas, apenas anima entrada e encerra
   const topRoot = document.getElementById("vitrine-top");
   if (!topRoot) {

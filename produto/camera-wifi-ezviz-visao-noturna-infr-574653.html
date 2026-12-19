@@ -72,11 +72,11 @@
             <div class="price-main tabular-nums"><span class="font-1-xxl">R$ 220,03</span></div>
         </div>
 
-        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px;">
+        <div class="produto-acoes">
           <a id="cta-produto-ml" class="botao seta offer-cta" data-slug="camera-wifi-ezviz-visao-noturna-infr-574653" href="https://meli.la/1oax5vG" target="_blank" rel="noopener noreferrer">
             <span>Ver oferta no Mercado Livre &#8599;</span>
           </a>
-          <a class="botao secundario" href="https://chat.whatsapp.com/K5vEiwDGjPn9C3jERiMZ79" target="_blank" rel="noopener noreferrer">Entrar no Grupo VIP</a>
+          <a class="botao contorno" href="https://chat.whatsapp.com/K5vEiwDGjPn9C3jERiMZ79" target="_blank" rel="noopener noreferrer">Entrar no Grupo VIP</a>
         </div>
 
         <section class="veredito-box" aria-label="O que conferimos">
@@ -122,6 +122,15 @@
       var qs = new URLSearchParams(window.location.search);
       var src = (qs.get("src") || "bio").toLowerCase();
       if (!["wa", "yt", "ig", "tt", "bio"].includes(src)) src = "bio";
+      document.querySelectorAll(".stage-wrap img").forEach(function (img) {
+        var falhou = function () {
+          img.parentNode.classList.add("sem-foto");
+          img.parentNode.setAttribute("role", "img");
+          img.parentNode.setAttribute("aria-label", "Foto indisponível: " + img.alt);
+        };
+        if (img.complete && !img.naturalWidth) falhou();
+        else img.addEventListener("error", falhou);
+      });
       var cta = document.getElementById("cta-produto-ml");
       if (cta) {
         try {

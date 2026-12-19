@@ -104,7 +104,7 @@ button, input, select {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font: 500 0.72rem / 1 var(--font-display);
+  font: 500 0.75rem / 1 var(--font-display);
   padding: 4px 8px;
   border-radius: 999px;
   background: var(--cor-sucesso-bg);
@@ -261,7 +261,7 @@ button, input, select {
   border: none;
   border-radius: var(--radius-md);
   background: linear-gradient(180deg, var(--cor-p1) 0%, var(--cor-p2) 100%);
-  color: var(--cor-0);
+  color: var(--cor-11);
   font: 600 0.875rem / 1.2 var(--font-display);
   text-decoration: none;
   cursor: pointer;
@@ -459,7 +459,7 @@ button, input, select {
 
 .cat-count {
   font-variant-numeric: tabular-nums;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   padding: 2px 7px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.08);
@@ -512,7 +512,7 @@ button, input, select {
 }
 
 .badge-cat-top {
-  font: 500 0.72rem / 1.2 var(--font-display);
+  font: 500 0.75rem / 1.2 var(--font-display);
   padding: 4px 10px;
   border-radius: 999px;
   background: var(--cor-9);
@@ -521,7 +521,7 @@ button, input, select {
 }
 
 .badge-status-top {
-  font: 600 0.72rem / 1.2 var(--font-display);
+  font: 600 0.75rem / 1.2 var(--font-display);
   padding: 4px 10px;
   border-radius: 999px;
   background: var(--cor-sucesso);
@@ -551,7 +551,7 @@ button, input, select {
   border-radius: 999px;
   background: var(--cor-11, #0b192c);
   color: #f8fafc;
-  font: 600 0.7rem / 1.2 var(--font-display);
+  font: 600 0.75rem / 1.2 var(--font-display);
   letter-spacing: 0.03em;
   border: 1px solid rgba(249, 115, 22, 0.55);
   box-shadow: 0 4px 12px rgba(11, 25, 44, 0.22);
@@ -564,7 +564,7 @@ button, input, select {
   padding: 6px 12px;
   border-radius: 999px;
   background: var(--cor-p1, #f97316);
-  color: #ffffff;
+  color: var(--cor-11, #0b192c);
   border: none;
   cursor: pointer;
   font: 600 0.75rem / 1.2 var(--font-display);
@@ -668,7 +668,7 @@ button, input, select {
 }
 
 .discount-tag {
-  font: 600 0.72rem / 1.2 var(--font-display);
+  font: 600 0.75rem / 1.2 var(--font-display);
   padding: 2px 8px;
   border-radius: var(--radius-sm);
   background: var(--cor-sucesso-bg);
@@ -694,7 +694,7 @@ button, input, select {
   margin-left: 8px;
   padding: 3px 8px;
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: #10b981;
   background: rgba(16, 185, 129, 0.12);
@@ -1211,5 +1211,73 @@ button, input, select {
 @media (max-width: 860px) {
   .produto-detalhe-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Card compacto: foto de 180px e título sempre com duas linhas */
+.offer-card { gap: 8px; }
+.offer-card .card-body { gap: 8px; }
+.offer-card .stage-wrap { height: 180px; max-height: 180px; aspect-ratio: auto; }
+.offer-card .offer-title-text { min-height: 2lh; }
+.offer-card .price-block { padding-top: 8px; }
+
+/* Página de produto: uma ação principal */
+.produto-acoes { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+.produto-acoes .botao { width: 100%; min-height: 48px; }
+.botao.contorno {
+  background: transparent;
+  color: var(--cor-sucesso);
+  border: 1px solid var(--cor-sucesso);
+  box-shadow: none;
+}
+.botao.contorno:hover { background: var(--cor-sucesso-bg); box-shadow: none; }
+
+/* Alvos de toque de 44px */
+.header-vip-btn,
+.filtro-item label,
+.link-analise-tecnica,
+.social-btn { min-height: 44px; }
+.filtro-item label,
+.social-btn { align-items: center; }
+.btn-ver-3d { min-height: 44px; min-width: 44px; }
+.sort-select { min-height: 44px; }
+.brand-link { min-height: 44px; }
+.clear-btn { width: 44px; height: 44px; right: 0; background: transparent; }
+.footer-copy a,
+.produto-breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Foto que não carregou */
+.stage-wrap.sem-foto img { display: none; }
+.stage-wrap.sem-foto::after {
+  content: "foto indisponível";
+  font: 500 0.8125rem / 1.4 var(--font-body);
+  color: var(--cor-6);
+}
+
+/* Critérios: no celular saem do topo e aparecem depois da primeira oferta */
+.criterios-mobile { display: none; }
+
+@media (max-width: 600px) {
+  .introducao-bg { padding-top: 10px; padding-bottom: 6px; }
+  .introducao-conteudo h1 { font-size: 1.5rem; margin-bottom: 6px; }
+  .introducao-conteudo p { font-size: 0.8125rem; line-height: 1.45; margin-bottom: 10px; }
+  #hero-vip-btn,
+  .trust-panel { display: none; }
+
+  .controles { grid-template-columns: minmax(0, 1fr) 136px; gap: 8px; margin-bottom: 12px; padding: 8px; }
+  .controles .filtros-radio { grid-column: 1 / -1; padding-bottom: 2px; }
+  .controles .sort-select { min-width: 0; padding: 12px 8px; font-size: 0.8125rem; }
+
+  .criterios-mobile {
+    display: grid;
+    gap: 6px;
+    margin: 16px 0 0;
+    padding: 12px 14px;
+    list-style: none;
+    background: var(--cor-10);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-lg);
+    font-size: 0.8125rem;
+    color: var(--cor-2);
   }
 }
