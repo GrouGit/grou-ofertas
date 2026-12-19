@@ -199,14 +199,18 @@
 
   function cardHtml(o) {
     const hrefFinal = (o.links_canal && o.links_canal[canalSrc]) || o.link_afiliado;
-    const catLabel = LABELS_CATEGORIA[o.categoria] || o.categoria_label || "Curadoria";
-    const badgeRight = o.full === true ? "⚡ FULL" : "";
-    const notaTxt = o.nota ? "★ " + Number(o.nota).toFixed(1).replace(".", ",") : "";
+    const nota = o.nota ? "★ " + Number(o.nota).toFixed(1).replace(".", ",") : "";
+    const avaliacoes = Number(o.num_avaliacoes) > 0 ? ` (${Number(o.num_avaliacoes).toLocaleString("pt-BR")} avaliações)` : "";
     const repTexto = o.selo_reputacao
       ? o.selo_reputacao
       : o.reputacao
         ? `Reputação ${o.reputacao}%`
         : "";
+    const provas = [
+      nota ? `<li>${esc(nota + avaliacoes)}</li>` : "",
+      repTexto ? `<li>${esc(repTexto)}</li>` : "",
+      o.full === true ? '<li class="prova-full">Envio Full</li>' : "",
+    ].join("");
 
     const precoAtualNum = extrairNumeroPreco(o);
     const precoAntNum = extrairNumeroPreco({ preco: o.preco_anterior, preco_num: o.prev_num });
@@ -215,9 +219,6 @@
       : 0;
     const descPct = descCalc >= 5 ? (Number(o.desconto_pct) >= 5 ? Number(o.desconto_pct) : descCalc) : 0;
     const temDesconto = Boolean(o.preco_anterior && precoAntNum && precoAtualNum && precoAntNum > precoAtualNum && descPct >= 5);
-    const economiaTxt = temDesconto
-      ? (precoAntNum - precoAtualNum).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-      : "";
     const valStr = formatarValorSemSimbolo(o);
     const ehNumero = valStr !== "Conferir";
     const mpLabel = o.marketplace_label || "Mercado Livre";
@@ -225,41 +226,24 @@
 
     return `
       <article class="offer-card" data-anime="150">
-        <div class="card-badges-top">
-          <span class="badge-cat-top">${esc(catLabel)}</span>
-          ${badgeRight ? `<span class="badge-status-top">${esc(badgeRight)}</span>` : ""}
-        </div>
         <div class="stage-wrap">
           <img src="${esc(o.imagem)}" alt="${esc(o.titulo)}" width="400" height="300" loading="lazy" />
-          ${tem3d ? `<span class="badge-3d">3D Interativo</span><button type="button" class="btn-ver-3d" data-ver3d="${esc(o.slug)}" aria-label="Ver ${esc(o.titulo)} em 3D">Ver em 3D</button>` : ""}
+          ${tem3d ? `<button type="button" class="btn-ver-3d" data-ver3d="${esc(o.slug)}" aria-label="Ver ${esc(o.titulo)} em 3D">Ver em 3D</button>` : ""}
         </div>
         <div class="card-body">
-          <h3 class="offer-title font-1-m-b" title="${esc(o.titulo)}">
-            <span class="offer-title-text">${esc(o.titulo)}</span>
-          </h3>
-          <dl class="oferta-specs font-2-xs cor-4 tabular-nums">
-            <div class="oferta-specs-group">
-              ${notaTxt ? `<dt class="rating-pill">${esc(notaTxt)}</dt>` : ""}
-              ${repTexto ? `<dd class="rep-pill font-1-xs">${esc(repTexto)}</dd>` : ""}
-            </div>
-          </dl>
-          <div class="price-block">
-            ${temDesconto ? `
-              <div class="price-anchor tabular-nums">
-                <del class="font-2-xs cor-4">${esc(o.preco_anterior)}</del>
-                ${descPct > 0 ? `<span class="discount-tag">-${descPct}% OFF</span>` : ""}
-              </div>
-            ` : ""}
-            <div class="price-main tabular-nums">
+          <h3 class="offer-title" title="${esc(o.titulo)}"><span class="offer-title-text">${esc(o.titulo)}</span></h3>
+          ${provas ? `<ul class="provas tabular-nums" aria-label="O que o anúncio confirma">${provas}</ul>` : ""}
+          <div class="price-block tabular-nums">
+            ${temDesconto ? `<div class="price-anchor">No anúncio, de <del>${esc(o.preco_anterior)}</del><span class="discount-tag">-${descPct}%</span></div>` : ""}
+            <div class="price-main">
               ${ehNumero ? '<span class="price-currency">R$</span>' : ""}
-              <span class="font-1-xl">${esc(valStr)}</span>
+              <span class="price-value">${esc(valStr)}</span>
             </div>
-            ${temDesconto ? `<div class="font-2-xs cor-4">Economia de R$ ${esc(economiaTxt)}</div>` : ""}
           </div>
-          <a class="botao seta offer-cta" data-slug="${esc(o.slug)}" data-src="${esc(canalSrc)}" href="${esc(hrefFinal)}" target="_blank" rel="noopener noreferrer">
+          <a class="botao offer-cta" data-slug="${esc(o.slug)}" data-src="${esc(canalSrc)}" href="${esc(hrefFinal)}" target="_blank" rel="noopener noreferrer">
             <span>Ver oferta no ${esc(mpLabel)} &#8599;</span>
           </a>
-          <a class="link-analise-tecnica" href="./produto/${esc(o.slug)}.html?src=${esc(canalSrc)}">Ver análise técnica</a>
+          <a class="link-analise-tecnica" href="./produto/${esc(o.slug)}.html?src=${esc(canalSrc)}">Ver o que conferimos</a>
         </div>
       </article>
     `;

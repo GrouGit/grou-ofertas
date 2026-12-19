@@ -5,20 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Grou — TikTok Integration Studio (Login Kit &amp; Content Posting)</title>
   <meta name="description" content="Integração OAuth 2.0 do TikTok (user.info.basic e video.upload) para envio de rascunhos da curadoria Grou." />
+  <meta name="theme-color" content="#F6F3EC" />
   <style>
     :root {
-      --bg: #07111E;
-      --card: #0B192C;
-      --border: #1E3A5F;
-      --text: #F8FAFC;
-      --muted: #94A3B8;
+      --bg: #F6F3EC;
+      --card: #FFFFFF;
+      --border: #E5E0D8;
+      --text: #0B192C;
+      --muted: #47536A;
       --orange: #F97316;
       --emerald: #10B981;
       --red: #EF4444;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: "Roboto", system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.55;
@@ -27,13 +28,13 @@
     }
     .container { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
     .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 13px; }
-    .topbar a { color: var(--emerald); text-decoration: none; font-weight: 700; }
+    .topbar a { display: inline-block; padding: 12px 0; color: #04694A; text-decoration: none; font-weight: 700; }
     .topbar a:hover { text-decoration: underline; }
     header { text-align: center; margin-bottom: 4px; }
     .badge {
       display: inline-block;
       background: rgba(249, 115, 22, 0.16);
-      color: #FDBA74;
+      color: #9A3D06;
       border: 1px solid rgba(249, 115, 22, 0.45);
       font-size: 11px;
       font-weight: 800;
@@ -53,14 +54,14 @@
       flex-direction: column;
       gap: 12px;
     }
-    .step-title { font-size: 15px; font-weight: 800; color: var(--orange); display: flex; align-items: center; gap: 8px; }
+    .step-title { font-size: 15px; font-weight: 800; color: #A8480A; display: flex; align-items: center; gap: 8px; }
     .scope-pill {
       font-size: 11px;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
       background: rgba(16, 185, 129, 0.14);
-      color: #6EE7B7;
+      color: #04694A;
       border: 1px solid rgba(16, 185, 129, 0.35);
     }
     .btn {
@@ -92,13 +93,13 @@
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid var(--emerald);
-      background: #07111E;
+      background: #F1EDE4;
       flex-shrink: 0;
     }
     label { font-size: 12px; color: var(--muted); font-weight: 600; display: block; margin-bottom: 6px; }
     select {
       width: 100%;
-      background: #07111E;
+      background: #F1EDE4;
       border: 1px solid var(--border);
       color: var(--text);
       padding: 11px 12px;
@@ -111,7 +112,7 @@
       display: none;
       width: 100%;
       height: 10px;
-      background: #07111E;
+      background: #F1EDE4;
       border-radius: 999px;
       overflow: hidden;
       border: 1px solid var(--border);
@@ -130,16 +131,16 @@
       line-height: 1.45;
       word-break: break-word;
     }
-    .status-box.ok { display: block; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.45); color: #A7F3D0; }
-    .status-box.err { display: block; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.45); color: #FECACA; }
-    .status-box.info { display: block; background: rgba(249, 115, 22, 0.12); border: 1px solid rgba(249, 115, 22, 0.45); color: #FFEDD5; }
+    .status-box.ok { display: block; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.45); color: #04694A; }
+    .status-box.err { display: block; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.45); color: #B91C1C; }
+    .status-box.info { display: block; background: rgba(249, 115, 22, 0.12); border: 1px solid rgba(249, 115, 22, 0.45); color: #9A3D06; }
     footer {
       margin-top: 8px;
       text-align: center;
       font-size: 12px;
       color: var(--muted);
     }
-    footer a { color: var(--emerald); text-decoration: none; }
+    footer a { color: #04694A; }
   </style>
 </head>
 <body>
@@ -172,7 +173,7 @@
       <div id="profile-box" class="profile-box">
         <img id="user-avatar" class="avatar" alt="TikTok Avatar" />
         <div>
-          <div style="font-size:11px;color:#6EE7B7;font-weight:800;text-transform:uppercase;">Connected Profile (user.info.basic)</div>
+          <div style="font-size:11px;color:#04694A;font-weight:800;text-transform:uppercase;">Connected Profile (user.info.basic)</div>
           <div id="user-name" style="font-size:16px;font-weight:800;">-</div>
           <div id="user-id" style="font-size:11.5px;color:var(--muted);font-family:Consolas,monospace;"></div>
         </div>
